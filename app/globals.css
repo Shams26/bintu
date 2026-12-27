@@ -1,0 +1,358 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-brand: var(--brand);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-star: var(--star);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, 'Times New Roman', serif;
+  --radius-sm: calc(var(--radius) * 0.55);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.1);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme {
+  /* Trimmed display scale: body text stays at its 14px minimum while
+     headings step down one size so the storefront fits more per screen. */
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 1.875rem;
+  --text-5xl: 2.25rem;
+  --text-6xl: 2.625rem;
+  --text-7xl: 3.125rem;
+}
+
+/* Phones and narrow portrait tablets run one step below the desktop type
+   scale so headings and cards stay proportionate to the narrow screen. */
+@media (width < 48rem) {
+  :root {
+    --text-xs: 0.6875rem;
+    --text-sm: 0.8125rem;
+    --text-base: 0.875rem;
+    --text-lg: 0.9375rem;
+    --text-xl: 1.0625rem;
+    --text-2xl: 1.25rem;
+    --text-3xl: 1.375rem;
+    --text-4xl: 1.625rem;
+    --text-5xl: 1.875rem;
+    --text-6xl: 2.125rem;
+    --text-7xl: 2.5rem;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --background: #f4f2f7;
+  --foreground: #1d1722;
+  --card: #ffffff;
+  --card-foreground: #1d1722;
+  --popover: #ffffff;
+  --popover-foreground: #1d1722;
+  --primary: #6a1b8e;
+  --primary-foreground: #ffffff;
+  --primary-soft: #f3e9f9;
+  --brand: #8b2fc9;
+  --secondary: #ece6f1;
+  --secondary-foreground: #1d1722;
+  --muted: #eeeaf2;
+  --muted-foreground: #696074;
+  --accent: #f3e9f9;
+  --accent-foreground: #1d1722;
+  --destructive: #b8421d;
+  --destructive-foreground: #ffffff;
+  --border: #e6e0ec;
+  --input: #e6e0ec;
+  --ring: #6a1b8e;
+  --star: #c07a00;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Admin console: a dark, high-contrast counterpart to the light storefront.
+   Scoped to .admin-shell so storefront tokens stay untouched.
+--------------------------------------------------------------------------- */
+.admin-shell {
+  color-scheme: dark;
+  --admin-bg: #0c0713;
+  --admin-panel: #150e20;
+  --admin-panel-raised: #1e1431;
+  --admin-line: rgba(168, 85, 247, 0.2);
+  --admin-line-strong: rgba(168, 85, 247, 0.45);
+  --admin-text: #f4effa;
+  --admin-muted: #a394b8;
+  --admin-brand: #a855f7;
+  --admin-brand-deep: #6a1b8e;
+  --admin-gold: #e2b33c;
+  --admin-danger: #f0603f;
+  --admin-ok: #45d19b;
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.admin-backdrop {
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(168, 85, 247, 0.35), transparent 60%),
+    radial-gradient(60% 50% at 100% 0%, rgba(106, 27, 142, 0.4), transparent 70%);
+}
+
+.admin-grain {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(75% 60% at 50% 0%, #000 20%, transparent 80%);
+}
+
+.admin-surface {
+  position: relative;
+  border-radius: 1.35rem;
+  border: 1px solid var(--admin-line);
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 42%, transparent 72%),
+    var(--admin-panel);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 28px 60px -34px rgba(0, 0, 0, 0.95);
+}
+
+.admin-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0 18% auto 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--admin-brand), transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.admin-kicker {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--admin-brand);
+}
+
+.admin-field {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--admin-line);
+  background-color: rgba(7, 4, 12, 0.65);
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+  color: var(--admin-text);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.admin-field::placeholder {
+  color: rgba(163, 148, 184, 0.55);
+}
+
+.admin-field:focus {
+  outline: none;
+  border-color: var(--admin-brand);
+  background-color: rgba(7, 4, 12, 0.9);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+}
+
+.admin-field[aria-invalid='true'] {
+  border-color: var(--admin-danger);
+}
+
+textarea.admin-field {
+  height: auto;
+  padding: 0.7rem 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.admin-field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--admin-muted);
+}
+
+.admin-code-input {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  border-radius: 1.05rem;
+  border: 1px solid var(--admin-line-strong);
+  background-color: rgba(7, 4, 12, 0.78);
+  padding: 0 0 0 0.6em;
+  text-align: center;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--admin-text);
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.65);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.admin-code-input:focus {
+  outline: none;
+  border-color: var(--admin-brand);
+  box-shadow:
+    0 0 0 4px rgba(168, 85, 247, 0.22),
+    inset 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  padding: 0 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+  background-image: linear-gradient(135deg, var(--admin-brand), var(--admin-brand-deep));
+  box-shadow:
+    0 14px 34px -14px rgba(168, 85, 247, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.admin-btn:hover {
+  filter: brightness(1.08);
+}
+
+.admin-btn:active {
+  transform: translateY(1px);
+}
+
+.admin-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--admin-bg),
+    0 0 0 4px var(--admin-brand);
+}
+
+.admin-btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.admin-btn-ghost {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--admin-line);
+  box-shadow: none;
+  color: var(--admin-text);
+}
+
+.admin-btn-ghost:hover {
+  background-color: rgba(168, 85, 247, 0.14);
+  filter: none;
+}
+
+.admin-btn-sm {
+  height: 2.25rem;
+  padding: 0 0.9rem;
+  font-size: 0.75rem;
+}
+
+.admin-btn-lg {
+  height: 3rem;
+  font-size: 0.875rem;
+}
+
+.admin-field-sm {
+  width: auto;
+  height: 2.25rem;
+  padding: 0 0.8rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+}
+
+.admin-surface-hot {
+  border-color: rgba(226, 179, 60, 0.45);
+}
